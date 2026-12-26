@@ -1,0 +1,145 @@
+@import 'tailwindcss' source('./');
+@import './hero.css';
+@import './sections.css';
+@import './dialog.css';
+
+@theme {
+  --color-base: #09090b;
+  --color-surface: #121215;
+  --color-ink: #f4f4f5;
+  --color-muted: #8e8e93;
+  --color-accent: #e05a2b;
+  --font-sans: 'Manrope Variable', Arial, sans-serif;
+  --font-display: 'Unbounded Variable', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+}
+
+:root {
+  --edge: clamp(20px, 5.3vw, 132px);
+  --line: 1px solid rgba(255,255,255,0.08);
+  --ease: cubic-bezier(.2,.7,.15,1);
+  --header: clamp(78px, 10.2svh, 106px);
+  --cushion: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-base);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-muted) var(--color-base);
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+  }
+  html.locked { overflow: hidden; }
+  body { min-width: 0; margin: 0; color: var(--color-ink); }
+  button, a, label, input { -webkit-tap-highlight-color: transparent; }
+  button, a, label:has(input:is([type="checkbox"],[type="radio"])) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: var(--color-accent); color: var(--color-base); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
+  [tabindex="-1"]:focus { outline: none; }
+  img { display: block; }
+}
+
+.frame {
+  width: min(100% - 2 * var(--cushion), 2080px);
+  margin-inline: auto;
+}
+
+.surface {
+  border-block: var(--line);
+  background-color: var(--color-surface);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 580;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+h2.display { font-size: clamp(2rem, 3.85vw, 5.5rem); }
+
+.mono {
+  font: 500 clamp(11px, .86vw, 15px)/1.4 var(--font-mono);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.section-index {
+  display: flex;
+  gap: .75em;
+  align-items: center;
+  margin-bottom: clamp(18px, 1.95vw, 36px);
+}
+.section-index span:first-child { color: var(--color-muted); }
+.section-heading { margin-bottom: clamp(36px, 4vw, 74px); }
+.heading-row { display: flex; justify-content: space-between; gap: 32px; align-items: end; }
+.heading-row p {
+  max-width: 21em;
+  color: var(--color-muted);
+  font-size: clamp(15px, 1.13vw, 20px);
+  line-height: 1.55;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(56px, 4.25vw, 72px);
+  gap: clamp(28px, 3vw, 60px);
+  padding: 14px clamp(22px, 1.8vw, 34px);
+  border-radius: 3px;
+  background-color: var(--color-accent);
+  color: var(--color-base);
+  font-size: clamp(15px, 1.12vw, 20px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  transition: background-color .35s var(--ease), transform .35s var(--ease), color .35s;
+}
+.action svg, .head-book svg, .round-arrow svg, .footer-grid svg { flex: none; transition: transform .42s var(--ease); }
+.action:active:not(:disabled), .head-book:active { transform: scale(.975); transition-duration: .1s; }
+.action:disabled { background-color: var(--color-muted); }
+.round-arrow {
+  width: clamp(46px, 3.65vw, 64px);
+  aspect-ratio: 1;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgb(244 244 245 / .36);
+  border-radius: 50%;
+  transition: background-color .35s, border-color .35s, color .35s;
+}
+
+@media (hover: hover) {
+  .action:hover:not(:disabled) { background-color: var(--color-ink); transform: translateY(-2px); }
+  .action:hover:not(:disabled) svg, .head-book:hover svg, .footer-grid a:hover svg { transform: translate(3px, -3px); }
+}
+
+@media (max-width: 1023px) {
+  :root { --header: 74px; }
+  .heading-row { align-items: start; flex-direction: column; gap: 16px; }
+  .heading-row p { max-width: 36em; }
+}
+
+@media (max-width: 767px) {
+  :root { --header: 66px; }
+  h2.display { font-size: clamp(27px, 7.2vw, 42px); line-height: 1.14; }
+  .section-heading { margin-bottom: 32px; }
+  .action { font-size: 15px; min-height: 54px; }
+  .mono { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
